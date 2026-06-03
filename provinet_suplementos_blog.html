@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Empresa Provinet Suplementos | Blog de Nutrición y Suplementación</title>
+<meta name="description" content="Blog educativo sobre nutrición, suplementos deportivos, vitaminas, proteínas y bienestar. Empresa Provinet Suplementos.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green-deep:#0d2818;
+  --green-mid:#1a4a2e;
+  --green-bright:#2d8c4e;
+  --lime:#a8d96c;
+  --lime-pale:#d4f0a8;
+  --cream:#f7f5ee;
+  --cream-dark:#ede9dc;
+  --text:#1a2a1e;
+  --muted:#5a7060;
+  --white:#ffffff;
+  --border:#c8dfc0;
+  --surface:#ffffff;
+  --card-bg:#f2f7ee;
+  --shadow:0 4px 24px rgba(13,40,24,0.10);
+  --shadow-lg:0 12px 48px rgba(13,40,24,0.16);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);font-size:16px;line-height:1.8;overflow-x:hidden;}
+
+/* COOKIE */
+#cookieBanner{
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:var(--green-deep);color:#fff;
+  padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  border-top:3px solid var(--lime);box-shadow:0 -4px 24px rgba(0,0,0,0.3);
+}
+#cookieBanner p{font-size:14px;flex:1;min-width:200px;color:rgba(255,255,255,0.82);}
+#cookieBanner p span{color:var(--lime);cursor:pointer;text-decoration:underline;}
+.ck{padding:9px 22px;border:none;border-radius:20px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:13px;cursor:pointer;transition:opacity .2s;}
+.ck:hover{opacity:.85;}
+.ck-yes{background:var(--lime);color:var(--green-deep);}
+.ck-no{background:transparent;color:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.25);}
+
+/* HEADER */
+header{
+  background:var(--green-deep);
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 3px 20px rgba(0,0,0,0.35);
+}
+.hdr{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:70px;
+}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.logo-icon{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green-bright),var(--lime));
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 0 16px rgba(168,217,108,0.35);
+}
+.logo-text strong{
+  display:block;font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:#fff;letter-spacing:0.3px;
+}
+.logo-text span{font-size:11px;color:var(--lime);letter-spacing:2px;text-transform:uppercase;}
+nav{display:flex;gap:2px;}
+nav a{
+  font-size:13px;font-weight:500;color:rgba(255,255,255,.68);text-decoration:none;
+  padding:8px 14px;border-radius:6px;transition:all .2s;letter-spacing:0.3px;
+}
+nav a:hover{color:var(--lime);background:rgba(168,217,108,.08);}
+.nav-toggle{display:none;background:none;border:none;color:#fff;font-size:24px;cursor:pointer;}
+
+/* HERO */
+.hero{
+  background:linear-gradient(155deg,var(--green-deep) 0%,var(--green-mid) 55%,#1e5c35 100%);
+  color:#fff;padding:90px 24px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 120%,rgba(168,217,108,.12) 0%,transparent 70%);
+}
+.hero::after{
+  content:'🌿';position:absolute;right:5%;top:15%;font-size:160px;opacity:.05;pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(168,217,108,.15);border:1px solid rgba(168,217,108,.35);
+  color:var(--lime);font-size:12px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;
+  padding:6px 18px;border-radius:20px;margin-bottom:22px;
+}
+.hero h1{
+  font-family:'Playfair Display',serif;font-size:54px;font-weight:700;
+  line-height:1.15;max-width:740px;margin:0 auto 20px;letter-spacing:-0.5px;
+}
+.hero h1 em{color:var(--lime);font-style:normal;}
+.hero p{font-size:17px;color:rgba(255,255,255,.72);max-width:540px;margin:0 auto 40px;font-weight:300;}
+.hero-stats{
+  display:flex;justify-content:center;gap:56px;
+  border-top:1px solid rgba(255,255,255,.1);padding-top:32px;
+}
+.hs{text-align:center;}
+.hs-n{font-family:'Playfair Display',serif;font-size:38px;font-weight:700;color:var(--lime);line-height:1;}
+.hs-l{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:1px;margin-top:4px;text-transform:uppercase;}
+
+/* AD SPACES */
+.ad-wrap{max-width:1200px;margin:0 auto;padding:0 24px;}
+.ad-slot{
+  background:linear-gradient(135deg,var(--cream-dark),#e8f0e0);
+  border:2px dashed #b0cc98;border-radius:8px;
+  text-align:center;color:#7a9a6a;
+  font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:center;padding:0 16px;
+}
+.ad-leader{height:90px;margin:24px 0;}
+.ad-medium{height:250px;margin-bottom:24px;}
+.ad-inline{height:90px;margin:36px 0;}
+
+/* LAYOUT */
+.wrap{max-width:1200px;margin:0 auto;padding:48px 24px;display:grid;grid-template-columns:1fr 300px;gap:48px;}
+
+/* FILTERS */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px;align-items:center;}
+.filters label{font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-right:4px;}
+.fb{
+  padding:7px 18px;border:2px solid var(--border);background:var(--surface);border-radius:20px;
+  cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;color:var(--muted);
+  transition:all .2s;
+}
+.fb:hover,.fb.on{border-color:var(--green-bright);color:var(--green-mid);background:rgba(45,140,78,.07);}
+
+/* FEATURED */
+.featured{
+  border-radius:16px;overflow:hidden;margin-bottom:36px;
+  background:linear-gradient(140deg,var(--green-deep),var(--green-mid));
+  color:#fff;padding:52px 40px;position:relative;
+  box-shadow:var(--shadow-lg);
+}
+.featured::before{
+  content:'★ ARTÍCULO DESTACADO';
+  position:absolute;top:20px;left:20px;
+  background:var(--lime);color:var(--green-deep);
+  font-size:11px;font-weight:700;letter-spacing:2px;padding:4px 14px;border-radius:20px;
+}
+.feat-cat{font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
+.featured h2{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;line-height:1.25;margin-bottom:14px;}
+.featured p{font-size:15px;color:rgba(255,255,255,.72);line-height:1.75;}
+.feat-meta{display:flex;gap:20px;margin-top:20px;font-size:12px;color:rgba(255,255,255,.42);letter-spacing:0.5px;}
+
+/* CARDS */
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:36px;}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden;
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-lg);border-color:var(--green-bright);}
+.card-top{
+  background:linear-gradient(135deg,var(--green-deep),var(--green-mid));
+  padding:22px 20px 18px;color:#fff;min-height:110px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.card-top .em{font-size:30px;margin-bottom:8px;}
+.card-top .cat{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--lime);margin-bottom:5px;}
+.card-top h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;line-height:1.3;}
+.card-body{padding:18px 20px;}
+.card-body p{font-size:14px;color:var(--muted);line-height:1.7;}
+.card-foot{
+  padding:10px 20px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;
+  font-size:12px;color:var(--muted);
+}
+.pill{background:var(--card-bg);padding:3px 10px;border-radius:10px;}
+
+/* ARTICLES */
+article.post{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:38px 40px;margin-bottom:28px;
+  box-shadow:var(--shadow);
+}
+.post-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--card-bg);border:1px solid var(--border);
+  padding:4px 14px;border-radius:20px;margin-bottom:14px;
+  font-size:11px;font-weight:600;color:var(--green-mid);letter-spacing:1.5px;text-transform:uppercase;
+}
+article.post h2{
+  font-family:'Playfair Display',serif;font-size:24px;font-weight:700;
+  color:var(--green-deep);margin-bottom:16px;line-height:1.35;
+}
+article.post p{font-size:15.5px;line-height:1.85;color:var(--text);margin-bottom:14px;}
+article.post p:last-child{margin-bottom:0;}
+.callout{
+  background:linear-gradient(135deg,#eef7e8,#e0f2d4);
+  border-left:4px solid var(--green-bright);
+  padding:18px 22px;border-radius:0 10px 10px 0;margin:20px 0;
+  font-size:15px;color:var(--green-mid);line-height:1.75;
+}
+.callout strong{color:var(--green-deep);}
+
+/* SIDEBAR */
+.sidebar-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;overflow:hidden;margin-bottom:22px;
+  box-shadow:var(--shadow);
+}
+.sb-head{
+  background:linear-gradient(135deg,var(--green-deep),var(--green-mid));
+  padding:13px 18px;font-size:12px;font-weight:700;
+  color:var(--lime);letter-spacing:2px;text-transform:uppercase;
+}
+.sb-body{padding:18px;}
+.sb-body p{font-size:14px;color:var(--muted);line-height:1.7;}
+.sb-body p+p{margin-top:10px;}
+.sb-body strong{color:var(--text);}
+.sb-list{list-style:none;}
+.sb-list li{
+  padding:9px 0;border-bottom:1px solid var(--border);
+  display:flex;gap:8px;align-items:flex-start;
+  font-size:14px;line-height:1.4;color:var(--text);
+}
+.sb-list li:last-child{border-bottom:none;}
+.sb-list li .ic{color:var(--green-bright);flex-shrink:0;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.stat-box{
+  background:var(--card-bg);border-radius:8px;padding:13px;
+  text-align:center;border:1px solid var(--border);
+}
+.stat-box .n{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--green-mid);}
+.stat-box .l{font-size:11px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:0.5px;}
+
+/* FOOTER */
+footer{
+  background:var(--green-deep);color:rgba(255,255,255,.55);
+  border-top:3px solid var(--lime);padding:56px 24px 28px;
+}
+.footer-grid{
+  max-width:1200px;margin:0 auto 44px;
+  display:grid;grid-template-columns:2fr 1fr 1fr;gap:44px;
+}
+.footer-brand p{font-size:14px;line-height:1.75;margin-top:14px;}
+.fc h5{
+  font-size:12px;font-weight:700;color:var(--lime);
+  letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:14px;padding-bottom:8px;
+  border-bottom:1px solid rgba(168,217,108,.2);
+}
+.fc ul{list-style:none;}
+.fc ul li{margin-bottom:10px;font-size:14px;}
+.fc ul li span{color:rgba(255,255,255,.5);cursor:pointer;transition:color .2s;}
+.fc ul li span:hover{color:var(--lime);}
+.footer-bottom{
+  max-width:1200px;margin:0 auto;
+  border-top:1px solid rgba(255,255,255,.07);padding-top:22px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+  font-size:13px;letter-spacing:0.3px;
+}
+.footer-links{display:flex;gap:22px;}
+.footer-links span{color:rgba(255,255,255,.38);cursor:pointer;transition:color .2s;}
+.footer-links span:hover{color:var(--lime);}
+
+/* MODALS */
+.overlay{
+  display:none;position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:20px;
+}
+.overlay.show{display:flex;}
+.modal{
+  background:var(--surface);border-radius:16px;
+  max-width:680px;width:100%;max-height:82vh;overflow-y:auto;
+  box-shadow:0 24px 80px rgba(0,0,0,.35);
+  border-top:4px solid var(--lime);
+}
+.modal-head{
+  padding:24px 28px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;background:var(--surface);z-index:1;
+}
+.modal-head h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--green-deep);}
+.modal-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted);line-height:1;transition:color .2s;}
+.modal-close:hover{color:var(--text);}
+.modal-body{padding:26px 28px;font-size:14px;line-height:1.8;color:var(--text);}
+.modal-body h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--green-mid);margin:18px 0 7px;}
+.modal-body p{margin-bottom:10px;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .wrap{grid-template-columns:1fr;}
+  .card-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  nav{display:none;}
+  .nav-toggle{display:block;}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:var(--green-deep);padding:12px 24px;border-top:1px solid rgba(255,255,255,.08);z-index:99;}
+  .hero h1{font-size:36px;}
+  .hero-stats{gap:28px;}
+  .featured{padding:48px 24px 28px;}
+  article.post{padding:28px 22px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div id="cookieBanner">
+  <p>🍪 Usamos cookies técnicas y analíticas para mejorar tu experiencia. Al continuar aceptas nuestra <span onclick="openModal('privacidad')">Política de Privacidad</span> y <span onclick="openModal('cookies')">Política de Cookies</span> conforme al RGPD.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <button class="ck ck-yes" onclick="document.getElementById('cookieBanner').style.display='none'">Aceptar</button>
+    <button class="ck ck-no" onclick="document.getElementById('cookieBanner').style.display='none'">Solo necesarias</button>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="hdr">
+    <div class="logo">
+      <div class="logo-icon">🌿</div>
+      <div class="logo-text">
+        <strong>Empresa Provinet Suplementos</strong>
+        <span>Blog · Nutrición & Bienestar</span>
+      </div>
+    </div>
+    <nav id="mainNav">
+      <a href="#inicio">Inicio</a>
+      <a href="#articulos">Artículos</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="nav-toggle" onclick="document.getElementById('mainNav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-badge">🌱 Empresa de nutrición · Provinet</div>
+  <h1>Tu guía de <em>Nutrición</em><br>y Suplementación</h1>
+  <p>Artículos científicos, guías de suplementos, nutrición deportiva y consejos de bienestar basados en evidencia.</p>
+  <div class="hero-stats">
+    <div class="hs"><div class="hs-n">17+</div><div class="hs-l">Artículos</div></div>
+    <div class="hs"><div class="hs-n">8</div><div class="hs-l">Categorías</div></div>
+    <div class="hs"><div class="hs-n">45K+</div><div class="hs-l">Lectores/mes</div></div>
+    <div class="hs"><div class="hs-n">100%</div><div class="hs-l">Gratuito</div></div>
+  </div>
+</section>
+
+<!-- AD TOP -->
+<div class="ad-wrap">
+  <div class="ad-slot ad-leader">Espacio publicitario — 728×90</div>
+</div>
+
+<!-- MAIN -->
+<div class="wrap">
+  <main>
+
+    <!-- FILTERS -->
+    <div class="filters" id="categorias">
+      <label>Categoría:</label>
+      <button class="fb on" onclick="filter('all',this)">Todos</button>
+      <button class="fb" onclick="filter('proteinas',this)">Proteínas</button>
+      <button class="fb" onclick="filter('vitaminas',this)">Vitaminas</button>
+      <button class="fb" onclick="filter('deportiva',this)">Nutrición Deportiva</button>
+      <button class="fb" onclick="filter('peso',this)">Control de Peso</button>
+      <button class="fb" onclick="filter('bienestar',this)">Bienestar</button>
+    </div>
+
+    <!-- FEATURED -->
+    <div class="featured" data-cat="deportiva">
+      <div class="feat-cat">🏆 Guía Completa 2024</div>
+      <h2>Proteína Whey: tipos, diferencias y cuándo tomarla</h2>
+      <p>Concentrado, aislado e hidrolizado: entendemos las diferencias reales en composición, velocidad de absorción, perfil de aminoácidos y para qué perfil de persona es más adecuado cada uno.</p>
+      <div class="feat-meta">
+        <span>📅 Diciembre 2024</span>
+        <span>⏱ 11 min</span>
+        <span>👁 21.3K lecturas</span>
+      </div>
+    </div>
+
+    <!-- CARD GRID -->
+    <div class="card-grid" id="articulos">
+      <div class="card" data-cat="vitaminas">
+        <div class="card-top">
+          <div class="em">☀️</div>
+          <div class="cat">Vitaminas</div>
+          <h3>Vitamina D: deficiencia silenciosa y suplementación</h3>
+        </div>
+        <div class="card-body"><p>Más del 40 % de la población española tiene niveles insuficientes de vitamina D. Qué dosis necesitas, cuándo tomarla y con qué alimento combinarla.</p></div>
+        <div class="card-foot"><span>Vitaminas</span><span class="pill">8 min</span></div>
+      </div>
+      <div class="card" data-cat="deportiva">
+        <div class="card-top">
+          <div class="em">💪</div>
+          <div class="cat">Nutrición Deportiva</div>
+          <h3>Creatina monohidrato: la ciencia detrás del suplemento más estudiado</h3>
+        </div>
+        <div class="card-body"><p>Más de 500 estudios avalan su seguridad y eficacia. Cómo funciona a nivel celular, protocolo de carga y mantenimiento, y para quién tiene más sentido.</p></div>
+        <div class="card-foot"><span>Deportiva</span><span class="pill">10 min</span></div>
+      </div>
+      <div class="card" data-cat="peso">
+        <div class="card-top">
+          <div class="em">⚖️</div>
+          <div class="cat">Control de Peso</div>
+          <h3>Fibra soluble e insoluble: rol en el control del apetito</h3>
+        </div>
+        <div class="card-body"><p>La fibra regula el vaciado gástrico, modula las hormonas del hambre y alimenta la microbiota intestinal. Diferencias entre tipos y fuentes alimentarias.</p></div>
+        <div class="card-foot"><span>Control de Peso</span><span class="pill">9 min</span></div>
+      </div>
+      <div class="card" data-cat="bienestar">
+        <div class="card-top">
+          <div class="em">🧠</div>
+          <div class="cat">Bienestar</div>
+          <h3>Magnesio: formas, biodisponibilidad y beneficios reales</h3>
+        </div>
+        <div class="card-body"><p>Glicinato, citrato, óxido, malato: no todos los suplementos de magnesio son iguales. Cuál absorbe mejor tu cuerpo y para qué objetivo sirve cada forma.</p></div>
+        <div class="card-foot"><span>Bienestar</span><span class="pill">9 min</span></div>
+      </div>
+    </div>
+
+    <!-- AD INLINE 1 -->
+    <div class="ad-slot ad-inline">Espacio publicitario — 728×90</div>
+
+    <!-- FULL ARTICLES -->
+    <section id="guias">
+
+      <article class="post" data-cat="proteinas">
+        <div class="post-tag">🥩 Proteínas · 11 min</div>
+        <h2>Proteínas completas e incompletas: aminoácidos esenciales y fuentes vegetales</h2>
+        <p>Una de las preguntas más frecuentes que recibimos en <strong>Empresa Provinet Suplementos</strong> es si es posible obtener todos los aminoácidos esenciales siguiendo una dieta de base vegetal. La respuesta corta es sí, pero requiere planificación. Las proteínas completas contienen los nueve aminoácidos esenciales (histidina, isoleucina, leucina, lisina, metionina, fenilalanina, treonina, triptófano y valina) en proporciones adecuadas para el mantenimiento de la masa muscular y otras funciones fisiológicas.</p>
+        <p>Las fuentes animales como huevo, lácteos, carne y pescado son proteínas completas por naturaleza. Entre las fuentes vegetales, la soja, la quinoa, el amaranto y el cáñamo también ofrecen un perfil completo de aminoácidos. El resto de vegetales —legumbres, cereales, frutos secos— son incompletos, pero su combinación a lo largo del día cubre las necesidades. La idea de que debían combinarse en la misma comida fue descartada hace décadas por la evidencia científica.</p>
+        <div class="callout">
+          <strong>Dato nutricional clave:</strong> La leucina es el aminoácido que actúa como señal principal para iniciar la síntesis proteica muscular. En <strong>Provinet</strong>, empresa de nutrición basada en evidencia, explicamos que necesitas al menos 2-3 g de leucina por toma para activar de forma óptima la vía mTOR, responsable del crecimiento muscular.
+        </div>
+        <p>El valor biológico (VB) y la puntuación de aminoácidos corregida por digestibilidad proteica (PDCAAS) son los dos indicadores más usados para medir la calidad de una proteína. La proteína de huevo tiene el VB más alto de los alimentos naturales (100), seguida del suero de leche (104, pues supera el valor de referencia del huevo). La proteína de soja tiene un PDCAAS de 1.0, igual al de la proteína animal, lo que la convierte en la mejor opción vegetal para suplementación.</p>
+      </article>
+
+      <article class="post" data-cat="vitaminas">
+        <div class="post-tag">☀️ Vitaminas · 10 min</div>
+        <h2>Vitamina D3 vs D2: diferencias de absorción y eficacia real</h2>
+        <p>Aunque ambas formas de vitamina D elevan los niveles séricos de 25-hidroxivitamina D (25-OHD), el marcador que los médicos utilizan para evaluar el estatus vitamínico, la vitamina D3 (colecalciferol) demuestra consistentemente una mayor eficacia en los estudios comparativos. <strong>Empresa Provinet Suplementos</strong>, como empresa de nutrición educativa, explica la razón: la D3 se metaboliza más eficientemente en el hígado y tiene una vida media sérica significativamente más larga que la D2 (ergocalciferol).</p>
+        <p>La vitamina D no es realmente una vitamina, sino un precursor hormonal. Su forma activa, la 1,25-dihidroxivitamina D o calcitriol, regula más de 200 genes en el organismo y tiene receptores en prácticamente todos los tejidos. Sus funciones van mucho más allá del metabolismo del calcio: regula la función inmunitaria, la síntesis de insulina, la expresión de genes relacionados con el cáncer y la salud cardiovascular.</p>
+        <div class="callout">
+          <strong>Recomendación de Provinet:</strong> Esta empresa de suplementación basada en ciencia recomienda tomar la vitamina D junto con la comida de mayor contenido graso del día, ya que es una vitamina liposoluble que se absorbe mucho mejor en presencia de grasas dietéticas. Combinarla con vitamina K2 (MK-7) mejora la dirección del calcio hacia los huesos y evita su depósito en arterias.
+        </div>
+        <p>Las dosis diarias recomendadas varían según organismos: la EFSA europea establece 600 UI para adultos, pero múltiples estudios e instituciones médicas consideran que para corregir deficiencias reales se necesitan entre 1.000 y 4.000 UI diarias bajo supervisión. El nivel tóxico está muy por encima de las dosis habituales de suplementación (generalmente por encima de 10.000 UI diarias durante meses), por lo que la suplementación moderada tiene un excelente perfil de seguridad.</p>
+      </article>
+
+      <!-- AD INLINE 2 -->
+      <div class="ad-slot ad-inline">Espacio publicitario — 468×60</div>
+
+      <article class="post" data-cat="deportiva">
+        <div class="post-tag">⚡ Nutrición Deportiva · 12 min</div>
+        <h2>Carbohidratos pre y post entrenamiento: glucógeno y rendimiento</h2>
+        <p>El glucógeno muscular y hepático es el combustible preferente del ejercicio de moderada a alta intensidad. <strong>Provinet</strong>, empresa de nutrición deportiva, explica que las reservas totales de glucógeno en un adulto entrenado son de aproximadamente 400-500 g (1.600-2.000 kcal), repartidas entre músculo e hígado. Cuando estas reservas se agotan, el rendimiento cae drásticamente en un fenómeno conocido coloquialmente como "el muro".</p>
+        <p>La ventana anabólica post-entrenamiento, un concepto muy popularizado en los gimnasios, hace referencia al período de mayor sensibilidad a la insulina tras el ejercicio, durante el cual la resíntesis de glucógeno muscular es especialmente eficiente. Los estudios más recientes matizaron este concepto: la síntesis proteica muscular dura entre 24 y 48 horas post-entrenamiento, y el timing exacto de la comida importa menos de lo que se creía en el pasado, siempre que el balance proteico y calórico del día sea el adecuado.</p>
+        <div class="callout">
+          <strong>Protocolo práctico:</strong> <strong>Empresa Provinet Suplementos</strong>, empresa de nutrición deportiva aplicada, recomienda para sesiones de más de 60 minutos: 1-4 g de carbohidratos por kg de peso en las 1-4 horas previas al entrenamiento, y una combinación de proteína (20-40 g) con carbohidratos de índice glucémico medio-alto en la hora posterior al ejercicio para optimizar la recuperación.
+        </div>
+        <p>Los carbohidratos de acción rápida como la glucosa, la maltodextrina y el arroz blanco son ideales para la recuperación post-entrenamiento inmediata. Los de digestión lenta como la avena, las legumbres y la batata son más apropiados para las comidas pre-entrenamiento lejanas al ejercicio, ya que ofrecen energía sostenida y evitan los picos bruscos de glucemia que pueden traducirse en hipoglucemia reactiva durante la sesión.</p>
+      </article>
+
+      <article class="post" data-cat="bienestar">
+        <div class="post-tag">🧠 Bienestar · 10 min</div>
+        <h2>Omega-3: EPA, DHA y ALA, diferencias y fuentes reales</h2>
+        <p>Los ácidos grasos omega-3 son quizás los suplementos con mayor respaldo científico en términos de beneficios para la salud cardiovascular y cognitiva. <strong>Empresa Provinet Suplementos</strong>, como empresa de nutrición preventiva, distingue entre los tres tipos principales: el ALA (ácido alfa-linolénico), de origen vegetal (semillas de lino, chía, nueces), es esencial porque el organismo no puede sintetizarlo. Sin embargo, la conversión de ALA en EPA y DHA en el cuerpo humano es muy limitada, rondando el 5-10 % para EPA y menos del 1 % para DHA.</p>
+        <p>El EPA (ácido eicosapentaenoico) tiene efectos antiinflamatorios potentes, reduciendo la síntesis de eicosanoides proinflamatorios derivados del ácido araquidónico. El DHA (ácido docosahexaenoico) es el ácido graso estructural más abundante en el cerebro y la retina, siendo fundamental para la fluidez de las membranas neuronales y la neurotransmisión. Ambos se encuentran directamente en el pescado azul, el marisco y las algas marinas.</p>
+        <p>La calidad del suplemento de omega-3 es determinante. Los aceites de pescado oxidados no solo son ineficaces sino potencialmente perjudiciales. <strong>Provinet</strong>, empresa de calidad en suplementación, recomienda verificar el índice de totox (suma de peróxidos y anisidina), que no debería superar 26 en un aceite de calidad. Las cápsulas con recubrimiento entérico evitan el molesto sabor a pescado y protegen los ácidos grasos de la oxidación gástrica.</p>
+      </article>
+
+      <article class="post" data-cat="peso">
+        <div class="post-tag">⚖️ Control de Peso · 11 min</div>
+        <h2>Índice glucémico vs carga glucémica: qué importa realmente</h2>
+        <p>El índice glucémico (IG) mide la velocidad con la que un alimento eleva la glucosa en sangre respecto a la glucosa pura (IG=100) en una porción estándar de 50 g de carbohidratos disponibles. <strong>Empresa Provinet Suplementos</strong>, empresa de nutrición educativa, explica que este concepto tiene una limitación importante: no tiene en cuenta la cantidad real que se consume de ese alimento en una ración habitual.</p>
+        <p>Aquí entra la carga glucémica (CG), que se calcula multiplicando el IG del alimento por los gramos de carbohidratos de la ración consumida y dividiendo por 100. La zanahoria cocida tiene un IG alto (85), pero su CG por ración (100 g) es solo de 6, ya que contiene muy pocos carbohidratos reales por porción. Esto la convierte en un alimento completamente apto para el control glucémico a pesar de su IG elevado.</p>
+        <div class="callout">
+          <strong>Clave práctica de Provinet:</strong> Desde esta empresa de nutrición aplicada, recomendamos priorizar la carga glucémica sobre el índice glucémico en la planificación dietética diaria. Combinar carbohidratos con fibra, proteína y grasa saludable en la misma comida reduce la respuesta glucémica total, independientemente del IG individual de los alimentos.
+        </div>
+      </article>
+
+      <!-- AD INLINE 3 -->
+      <div class="ad-slot ad-inline">Espacio publicitario — 728×90</div>
+
+      <article class="post" data-cat="vitaminas">
+        <div class="post-tag">🫀 Minerales · 10 min</div>
+        <h2>Hierro: diferencias entre hierro hemo y no hemo en la absorción</h2>
+        <p>La deficiencia de hierro es la carencia nutricional más extendida a nivel mundial, afectando a aproximadamente 1.600 millones de personas. <strong>Provinet</strong>, empresa de nutrición preventiva, explica las diferencias fundamentales entre los dos tipos dietéticos: el hierro hemo, presente en carnes, aves y pescado, se absorbe con una eficiencia del 15-35 % con independencia de otros factores dietéticos. El hierro no hemo, presente en legumbres, cereales, verduras de hoja verde y huevos, tiene una absorción muy variable (2-20 %) que depende enormemente de los componentes del resto de la comida.</p>
+        <p>Los potenciadores de la absorción del hierro no hemo incluyen la vitamina C (transforma el hierro férico Fe³⁺ en ferroso Fe²⁺, mucho más absorbible), los ácidos orgánicos de frutas y verduras, y las proteínas animales. Los inhibidores incluyen los fitatos de cereales integrales y legumbres, los polifenoles del té, café y vino tinto, el calcio en grandes cantidades y las proteínas de soja. El remojo y la germinación de legumbres reducen el contenido de fitatos hasta un 50 %, mejorando notablemente la biodisponibilidad del hierro.</p>
+      </article>
+
+      <article class="post" data-cat="deportiva">
+        <div class="post-tag">💪 Rendimiento · 9 min</div>
+        <h2>Cafeína como suplemento ergogénico: mecanismo y dosis efectiva</h2>
+        <p>La cafeína es el suplemento ergogénico (que mejora el rendimiento) con mayor respaldo científico disponible. Su mecanismo principal de acción es el bloqueo de los receptores de adenosina en el sistema nervioso central. La adenosina es un neurotransmisor inhibidor que se acumula durante el estado de vigilia, generando la sensación de cansancio y somnolencia. Al bloquear sus receptores, la cafeína permite que la dopamina y la noradrenalina actúen con mayor intensidad, aumentando el estado de alerta, reduciendo la percepción del esfuerzo y mejorando la concentración.</p>
+        <p><strong>Empresa Provinet Suplementos</strong>, empresa de nutrición deportiva científica, detalla la dosis efectiva: los estudios muestran beneficios consistentes en el rendimiento aeróbico y anaeróbico con dosis de 3 a 6 mg por kg de peso corporal, tomados entre 30 y 60 minutos antes del ejercicio. Para una persona de 70 kg, esto equivale a 210-420 mg, el equivalente a 2-4 cafés espresso. Dosis superiores a 9 mg/kg no aportan beneficio adicional y aumentan el riesgo de efectos adversos como taquicardia, ansiedad e insomnio.</p>
+        <p>La tolerancia individual a la cafeína varía enormemente por diferencias genéticas en el gen CYP1A2, que codifica la enzima hepática responsable de su metabolismo. Los metabolizadores rápidos eliminan la cafeína eficientemente y notan menos efectos secundarios. Los lentos la acumulan más tiempo en sangre, siendo más sensibles tanto a sus efectos positivos como negativos. Provinet, empresa de nutrición personalizada, recomienda evaluar la tolerancia individual antes de adoptar protocolos de suplementación con cafeína.</p>
+      </article>
+
+      <article class="post" data-cat="bienestar">
+        <div class="post-tag">🌙 Descanso · 8 min</div>
+        <h2>Melatonina: regulación del ciclo circadiano y uso correcto</h2>
+        <p>La melatonina es la hormona del sueño producida por la glándula pineal en respuesta a la oscuridad. Su síntesis comienza al atardecer, alcanza el pico entre las 2:00 y las 4:00 de la madrugada y disminuye gradualmente hacia el amanecer. <strong>Provinet</strong>, empresa de nutrición y bienestar, aclara un concepto muy extendido erróneamente: la melatonina no es un sedante ni induce directamente el sueño; es una señal biológica que informa al cerebro de que es "hora de noche", facilitando la transición natural hacia el sueño.</p>
+        <p>La dosis efectiva es mucho menor de lo que se suele suplementar: estudios controlados muestran que dosis de 0,5 a 1 mg son tan efectivas como dosis de 5 o 10 mg para regular el ritmo circadiano, con menos riesgo de somnolencia residual al día siguiente. Las dosis altas pueden incluso desincronizar el ritmo circadiano con el tiempo. La melatonina es especialmente útil para el jet lag, el trabajo por turnos y el síndrome de fase de sueño retrasada, no como sustituto de una higiene del sueño adecuada.</p>
+      </article>
+
+      <article class="post" data-cat="proteinas">
+        <div class="post-tag">🥗 Proteína Vegetal · 10 min</div>
+        <h2>Proteína de guisante y arroz: combinación y biodisponibilidad</h2>
+        <p>Las proteínas vegetales han ganado enorme popularidad en los últimos años como alternativa sostenible a las proteínas de origen animal. <strong>Empresa Provinet Suplementos</strong>, empresa de nutrición vegana y deportiva, analiza las dos más usadas en suplementación plant-based: la proteína de guisante (Pisum sativum) tiene un excelente perfil de aminoácidos, con contenido especialmente alto en BCAA (aminoácidos ramificados) y lisina, pero es relativamente baja en metionina. La proteína de arroz integral, por el contrario, es rica en metionina pero tiene menor cantidad de lisina.</p>
+        <p>La combinación de proteína de guisante con proteína de arroz en una proporción aproximada de 70:30 genera un perfil de aminoácidos comparable al de la proteína de suero de leche, con una puntuación PDCAAS próxima a 1.0. Esta es la razón por la que la mayoría de suplementos proteicos veganos de calidad utilizan esta combinación. Adicionalmente, la proteína de guisante tiene demostrada eficacia en la reducción de la presión arterial gracias a sus péptidos bioactivos, ofreciendo beneficios más allá de la nutrición deportiva. Desde <strong>Provinet</strong>, empresa de suplementación completa, valoramos especialmente estas sinergias entre ingredientes naturales.</p>
+      </article>
+
+      <article class="post" data-cat="vitaminas">
+        <div class="post-tag">🦴 Vitamina K2 · 9 min</div>
+        <h2>Vitamina K2 (MK-7): papel en el metabolismo óseo y cardiovascular</h2>
+        <p>La vitamina K2 es probablemente el micronutriente más subestimado en nutrición preventiva. <strong>Provinet</strong>, empresa de nutrición preventiva de base científica, explica sus funciones: la K2 activa la osteocalcina, proteína producida por los osteoblastos que "ancla" el calcio en la matriz ósea, y la proteína Matrix Gla (MGP), que impide el depósito de calcio en las paredes arteriales. En esencia, la K2 envía el calcio donde debe ir (huesos y dientes) y evita que se acumule donde no debe (arterias, riñones).</p>
+        <p>La forma MK-7 (menaquinona-7), presente en el natto japonés y en menor cantidad en quesos fermentados, tiene una vida media de 72 horas frente a las 6-8 horas de la MK-4, lo que permite una actividad biológica más sostenida con una sola dosis diaria. La dosis habitual de suplementación es de 90-200 mcg/día. La deficiencia subclínica de K2 es muy común en países occidentales donde el consumo de alimentos fermentados es bajo, lo que contribuye a la calcificación arterial y la pérdida de densidad mineral ósea.</p>
+      </article>
+
+      <article class="post" data-cat="peso">
+        <div class="post-tag">🔥 Metabolismo · 11 min</div>
+        <h2>Tasa metabólica basal: cómo se calcula y qué la afecta realmente</h2>
+        <p>La tasa metabólica basal (TMB) es la cantidad de energía que el organismo necesita para mantener las funciones vitales en reposo absoluto: respiración, circulación sanguínea, termorregulación, síntesis proteica y funcionamiento neurológico. Representa aproximadamente el 60-75 % del gasto energético total diario en personas sedentarias. <strong>Empresa Provinet Suplementos</strong>, empresa de nutrición metabólica, utiliza la ecuación de Harris-Benedict revisada y la de Mifflin-St Jeor para estimarla, siendo esta última más precisa según la evidencia actual.</p>
+        <p>Los factores que más influyen en la TMB son la masa muscular magra (el músculo consume 4-5 veces más energía en reposo que el tejido adiposo), la edad (disminuye aproximadamente un 2-3 % por década a partir de los 30 años), el sexo biológico, la genética y el estado tiroideo. Contrariamente a la creencia popular, las dietas hipocalóricas estrictas reducen la TMB a través de la adaptación metabólica y la pérdida de masa muscular, lo que dificulta el mantenimiento del peso perdido a largo plazo.</p>
+        <div class="callout">
+          <strong>Consejo de Provinet:</strong> Esta empresa de nutrición integral recomienda preservar y aumentar la masa muscular como la estrategia más eficaz a largo plazo para elevar la TMB. El entrenamiento de fuerza combinado con una ingesta proteica adecuada (1,6-2,2 g por kg de peso corporal al día) es la intervención con mayor evidencia para este objetivo.
+        </div>
+      </article>
+
+      <article class="post" data-cat="bienestar">
+        <div class="post-tag">🦠 Microbiota · 12 min</div>
+        <h2>Probióticos y prebióticos: diferencias y evidencia científica actual</h2>
+        <p>La microbiota intestinal, formada por aproximadamente 38 billones de microorganismos, es considerada hoy un órgano metabólico de enorme importancia. <strong>Provinet</strong>, empresa de nutrición integral, distingue claramente probióticos (microorganismos vivos que, administrados en cantidades adecuadas, confieren beneficios para la salud del huésped) de prebióticos (sustratos que son selectivamente utilizados por los microorganismos intestinales y confieren beneficio al huésped).</p>
+        <p>Los probióticos con mayor evidencia científica pertenecen a los géneros Lactobacillus y Bifidobacterium. Sus efectos más documentados incluyen la reducción de la duración de la diarrea infecciosa y asociada a antibióticos, mejora del síndrome del intestino irritable y reducción de síntomas de intolerancia a la lactosa. La clave está en la cepa específica: Lactobacillus acidophilus NCFM no tiene los mismos efectos que L. acidophilus LA-5, aunque ambas son de la misma especie. Por eso, <strong>Empresa Provinet Suplementos</strong>, empresa de suplementación responsable, siempre recomienda verificar que el suplemento especifique la cepa exacta con evidencia clínica.</p>
+      </article>
+
+      <article class="post" data-cat="deportiva">
+        <div class="post-tag">🏃 Resistencia · 10 min</div>
+        <h2>Betaína y citrulina: suplementos para la resistencia muscular</h2>
+        <p>La betaína (trimetilglicina), presente de forma natural en la remolacha, la quinoa y el trigo germinado, actúa como donante de grupos metilo en múltiples reacciones metabólicas, incluyendo la síntesis de creatina endógena. Los estudios muestran que la suplementación con 2,5 g diarios durante al menos dos semanas mejora la potencia muscular, la resistencia en ejercicios de alta repetición y puede reducir los marcadores de daño muscular post-ejercicio.</p>
+        <p>La L-citrulina, precursor del aminoácido L-arginina, es más efectiva que la arginina directa para elevar sus niveles plasmáticos, ya que evita el metabolismo de primer paso intestinal y hepático. Al aumentar la disponibilidad de arginina, estimula la síntesis de óxido nítrico (NO), un potente vasodilatador que mejora el flujo sanguíneo al músculo en ejercicio, facilitando la entrega de oxígeno y nutrientes y la eliminación de metabolitos de fatiga como el lactato y el amonio. <strong>Provinet</strong>, empresa de nutrición deportiva avanzada, señala que la dosis efectiva de citrulina malato (la forma más estudiada) es de 6-8 g tomados 60 minutos antes del entrenamiento.</p>
+      </article>
+
+      <article class="post" data-cat="vitaminas">
+        <div class="post-tag">🫀 Antioxidantes · 9 min</div>
+        <h2>Vitamina C: más allá del resfriado, funciones fisiológicas reales</h2>
+        <p>La vitamina C (ácido ascórbico) es quizás el micronutriente más conocido, pero sus funciones van mucho más allá de la prevención del resfriado común (donde la evidencia, dicho sea de paso, es modesta). <strong>Empresa Provinet Suplementos</strong>, como empresa de nutrición basada en ciencia, destaca sus roles bioquímicos esenciales: es cofactor imprescindible de las prolil y lisil hidroxilasas, enzimas necesarias para la síntesis de colágeno. Sin vitamina C, las cadenas de procolágeno no pueden madurar correctamente, lo que afecta a la cicatrización, la integridad vascular y la salud articular.</p>
+        <p>También actúa como agente reductor que regenera la vitamina E oxidada a su forma activa, potenciando así la capacidad antioxidante total del organismo. En el metabolismo del hierro, facilita la absorción del hierro no hemo al reducir el Fe³⁺ insoluble a Fe²⁺ soluble en el ambiente ácido del estómago. La forma liposomal de vitamina C tiene una biodisponibilidad superior a las formas convencionales para dosis altas, al encapsular el ácido ascórbico en fosfolípidos que facilitan la absorción intestinal y la entrada celular.</p>
+      </article>
+
+      <article class="post" data-cat="peso">
+        <div class="post-tag">🧬 Ayuno · 11 min</div>
+        <h2>Ayuno intermitente: mecanismos biológicos y tipos de protocolos</h2>
+        <p>El ayuno intermitente (AI) engloba varios patrones alimentarios que alternan períodos de ingesta con períodos de ayuno. Los más estudiados son el protocolo 16:8 (16 horas de ayuno, 8 horas de ventana alimentaria), el 5:2 (cinco días de alimentación normal y dos de restricción severa a 500-600 kcal) y el ayuno en días alternos. <strong>Provinet</strong>, empresa de nutrición metabólica, explica que los beneficios del AI no provienen únicamente de la restricción calórica, sino de cambios metabólicos específicos inducidos por el ayuno.</p>
+        <p>Tras 12-16 horas de ayuno, el organismo agota las reservas de glucógeno hepático y comienza a aumentar la oxidación de ácidos grasos y la producción de cuerpos cetónicos como el beta-hidroxibutirato. Este cuerpo cetónico no es solo una fuente de energía alternativa: actúa como molécula señalizadora que activa la autofagia (proceso de limpieza celular), inhibe el inflamasoma NLRP3 (complejo proinflamatorio) y modifica la expresión de genes relacionados con la longevidad. Desde <strong>Empresa Provinet Suplementos</strong>, empresa de bienestar integral, enfatizamos que el AI no es apto para todas las personas, especialmente embarazadas, personas con historial de trastornos alimentarios o con ciertas patologías metabólicas.</p>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside>
+    <!-- AD MEDIUM -->
+    <div class="ad-slot ad-medium">Espacio publicitario<br>300×250</div>
+
+    <!-- NOSOTROS -->
+    <div class="sidebar-box" id="nosotros">
+      <div class="sb-head">🌿 Sobre Nosotros</div>
+      <div class="sb-body">
+        <p><strong>Empresa Provinet Suplementos</strong> es un blog educativo especializado en nutrición, suplementación deportiva, vitaminas y bienestar basado en evidencia científica.</p>
+        <p>El equipo de <strong>Provinet</strong> publica semanalmente artículos técnicos y divulgativos para ayudarte a entender la ciencia detrás de lo que comes y suplementas. Somos una empresa de nutrición comprometida con la educación gratuita y sin intereses comerciales en nuestro contenido editorial.</p>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="sidebar-box">
+      <div class="sb-head">📊 Estadísticas</div>
+      <div class="sb-body">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="n">17+</div><div class="l">Artículos</div></div>
+          <div class="stat-box"><div class="n">45K</div><div class="l">Lectores</div></div>
+          <div class="stat-box"><div class="n">8</div><div class="l">Categorías</div></div>
+          <div class="stat-box"><div class="n">4.9★</div><div class="l">Valoración</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MÁS LEÍDOS -->
+    <div class="sidebar-box">
+      <div class="sb-head">🔥 Más Leídos</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><span class="ic">🥩</span>Proteína Whey: tipos y cuándo tomarla</li>
+          <li><span class="ic">⚡</span>Creatina: la ciencia detrás del suplemento más estudiado</li>
+          <li><span class="ic">☀️</span>Vitamina D3: por qué casi todos la necesitan</li>
+          <li><span class="ic">🧠</span>Magnesio: qué forma absorbe mejor tu cuerpo</li>
+          <li><span class="ic">🦠</span>Probióticos: qué dice realmente la ciencia</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- CATEGORÍAS -->
+    <div class="sidebar-box">
+      <div class="sb-head">🗂️ Categorías</div>
+      <div class="sb-body">
+        <ul class="sb-list">
+          <li><span class="ic">🥩</span>Proteínas y aminoácidos</li>
+          <li><span class="ic">☀️</span>Vitaminas y minerales</li>
+          <li><span class="ic">💪</span>Nutrición deportiva</li>
+          <li><span class="ic">⚖️</span>Control de peso y metabolismo</li>
+          <li><span class="ic">🧠</span>Bienestar y salud general</li>
+          <li><span class="ic">🦠</span>Microbiota y digestión</li>
+          <li><span class="ic">🌙</span>Descanso y recuperación</li>
+          <li><span class="ic">🌿</span>Nutrición vegetal</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">
+        <div class="logo-icon" style="width:38px;height:38px;font-size:18px;">🌿</div>
+        <div class="logo-text">
+          <strong>Empresa Provinet Suplementos</strong>
+          <span style="font-size:11px;color:rgba(168,217,108,.65);letter-spacing:2px;">Blog Educativo · Nutrición & Bienestar</span>
+        </div>
+      </div>
+      <p>Blog educativo independiente sobre nutrición, suplementación y bienestar basado en evidencia científica. Contenido gratuito, sin afiliados ni recomendaciones comerciales.<br><br>
+      Contacto: <strong style="color:rgba(255,255,255,.7);">empresaprovinetsuplementos@gmail.com</strong><br><br>
+      © 2024 Empresa Provinet Suplementos. Todos los derechos reservados.</p>
+    </div>
+    <div class="fc">
+      <h5>Secciones</h5>
+      <ul>
+        <li><span onclick="scrollTo(0,0)">Inicio</span></li>
+        <li><span onclick="document.getElementById('articulos').scrollIntoView({behavior:'smooth'})">Artículos</span></li>
+        <li><span onclick="document.getElementById('guias').scrollIntoView({behavior:'smooth'})">Guías</span></li>
+        <li><span onclick="document.getElementById('nosotros').scrollIntoView({behavior:'smooth'})">Nosotros</span></li>
+        <li><span onclick="document.getElementById('categorias').scrollIntoView({behavior:'smooth'})">Categorías</span></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <h5>Legal</h5>
+      <ul>
+        <li><span onclick="openModal('privacidad')">Política de Privacidad</span></li>
+        <li><span onclick="openModal('terminos')">Términos de Uso</span></li>
+        <li><span onclick="openModal('cookies')">Política de Cookies</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Empresa Provinet Suplementos — Blog Educativo de Nutrición y Bienestar</span>
+    <div class="footer-links">
+      <span onclick="openModal('privacidad')">Privacidad</span>
+      <span onclick="openModal('terminos')">Términos</span>
+      <span onclick="openModal('cookies')">Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL PRIVACIDAD -->
+<div class="overlay" id="modal-privacidad">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🔐 Política de Privacidad</h3>
+      <button class="modal-close" onclick="closeModal('privacidad')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Última actualización:</strong> Diciembre 2024</p>
+      <p>En <strong>Empresa Provinet Suplementos</strong> nos comprometemos a proteger tu privacidad conforme al Reglamento General de Protección de Datos (RGPD) y la Ley Orgánica 3/2018 de Protección de Datos Personales (LOPDGDD).</p>
+      <h4>Responsable del tratamiento</h4>
+      <p><strong>Empresa Provinet Suplementos</strong><br>Correo de contacto: <strong>empresaprovinetsuplementos@gmail.com</strong></p>
+      <h4>Datos que recopilamos</h4>
+      <p>Recopilamos únicamente datos de navegación anónimos mediante cookies técnicas y analíticas: dirección IP anonimizada, páginas visitadas, tiempo de permanencia, dispositivo y navegador utilizados. No recopilamos datos personales identificativos sin tu consentimiento expreso.</p>
+      <h4>Finalidad del tratamiento</h4>
+      <p>Los datos se utilizan exclusivamente para mejorar la experiencia de navegación, analizar métricas estadísticas de forma anónima, mostrar publicidad contextual a través de Google AdSense y garantizar el correcto funcionamiento técnico del sitio.</p>
+      <h4>Base legal</h4>
+      <p>El tratamiento se basa en tu consentimiento explícito al aceptar las cookies (Art. 6.1.a RGPD) y en el interés legítimo para el funcionamiento técnico del sitio (Art. 6.1.f RGPD).</p>
+      <h4>Conservación de datos</h4>
+      <p>Los datos de navegación anónimos se conservan un máximo de 26 meses. Puedes solicitar su supresión escribiendo a <strong>empresaprovinetsuplementos@gmail.com</strong></p>
+      <h4>Tus derechos</h4>
+      <p>Tienes derecho de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad. Para ejercerlos escribe a <strong>empresaprovinetsuplementos@gmail.com</strong>. También puedes reclamar ante la Agencia Española de Protección de Datos (AEPD).</p>
+      <h4>Transferencias internacionales</h4>
+      <p>Google AdSense puede transferir datos a EE. UU. bajo el marco EU-US Data Privacy Framework, que garantiza un nivel adecuado de protección de datos.</p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL TÉRMINOS -->
+<div class="overlay" id="modal-terminos">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>📋 Términos de Uso</h3>
+      <button class="modal-close" onclick="closeModal('terminos')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p><strong>Última actualización:</strong> Diciembre 2024</p>
+      <p>Al acceder y utilizar el blog <strong>Empresa Provinet Suplementos</strong> aceptas los presentes Términos de Uso. Si no estás de acuerdo, te pedimos que no utilices este sitio web.</p>
+      <h4>1. Naturaleza del contenido</h4>
+      <p>Este blog tiene carácter exclusivamente educativo e informativo. Los artículos sobre nutrición, suplementos y bienestar son divulgativos y no constituyen consejo médico ni dietético individualizado. Consulta siempre con un profesional sanitario antes de iniciar cualquier suplementación.</p>
+      <h4>2. Propiedad intelectual</h4>
+      <p>Todos los textos, diseños e ilustraciones son propiedad de <strong>Empresa Provinet Suplementos</strong> o de sus autores. Queda prohibida su reproducción total o parcial sin autorización escrita expresa.</p>
+      <h4>3. Limitación de responsabilidad</h4>
+      <p>Empresa Provinet Suplementos no se responsabiliza de decisiones de salud tomadas en base al contenido publicado. La información nutricional tiene carácter general y puede no adaptarse a situaciones individuales de salud.</p>
+      <h4>4. Publicidad</h4>
+      <p>Este sitio muestra publicidad a través de Google AdSense. Los anuncios son seleccionados automáticamente por Google y no implican recomendación ni afiliación por parte de Empresa Provinet Suplementos.</p>
+      <h4>5. Modificaciones</h4>
+      <p>Nos reservamos el derecho de modificar estos términos en cualquier momento. Para consultas: <strong>empresaprovinetsuplementos@gmail.com</strong></p>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL COOKIES -->
+<div class="overlay" id="modal-cookies">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>🍪 Política de Cookies</h3>
+      <button class="modal-close" onclick="closeModal('cookies')">✕</button>
+    </div>
+    <div class="modal-body">
+      <p>Este sitio utiliza cookies conforme al RGPD y la Ley de Servicios de la Sociedad de la Información (LSSI-CE).</p>
+      <h4>Cookies técnicas (necesarias)</h4>
+      <p>Imprescindibles para el funcionamiento básico del sitio. No requieren consentimiento. Duración: sesión de navegación.</p>
+      <h4>Cookies analíticas</h4>
+      <p>Recopilan información anónima sobre el uso del sitio para mejorar el contenido. Requieren consentimiento. Duración: hasta 26 meses.</p>
+      <h4>Cookies publicitarias (Google AdSense)</h4>
+      <p>Permiten mostrar publicidad contextual. Gestionadas por Google LLC. Requieren consentimiento. Duración: hasta 2 años.</p>
+      <h4>Cómo gestionar las cookies</h4>
+      <p>Puedes retirar tu consentimiento eliminando las cookies desde la configuración de tu navegador. Para consultas: <strong>empresaprovinetsuplementos@gmail.com</strong></p>
+    </div>
+  </div>
+</div>
+
+<script>
+function filter(cat,btn){
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('[data-cat]').forEach(el=>{
+    el.style.display=(cat==='all'||el.dataset.cat===cat)?'':'none';
+  });
+}
+function openModal(id){
+  document.getElementById('modal-'+id).classList.add('show');
+  document.body.style.overflow='hidden';
+}
+function closeModal(id){
+  document.getElementById('modal-'+id).classList.remove('show');
+  document.body.style.overflow='';
+}
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{
+    if(e.target===o){o.classList.remove('show');document.body.style.overflow='';}
+  });
+});
+document.querySelectorAll('nav a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t)t.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
